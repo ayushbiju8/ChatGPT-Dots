@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111619"><meta name="description" content="Gideon, your laptop-hosted AI assistant.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script><title>Gideon</title>
+</head><body>
+<header class="top"><div class="brand"><img src="/icon.svg" alt=""><div><strong>Gideon</strong><small id="status">Your personal assistant</small></div></div>
+<button class="quiet" id="install" hidden>Install</button></header>
+<main>
+<section id="pair">
+  <p class="eyebrow">YOUR PRIVATE ASSISTANT</p><h1>Meet Gideon.</h1>
+  <p>Pair this device to reach the assistant running on your laptop.</p>
+  <form id="login"><label for="code">Pairing code</label><input id="code" required type="password" autocomplete="off" placeholder="Paste your laptop’s pairing code"><button>Pair device</button></form>
+</section>
+<section id="workspace" hidden>
+  <nav aria-label="Workspace"><button data-panel="chat" aria-pressed="true">Chat</button><button data-panel="tasks" aria-pressed="false">Activity</button><button data-panel="settings" aria-pressed="false">Settings</button></nav>
+  <section id="chat"><div id="chat-feed" class="feed"></div>
+    <form id="send" class="compose"><label class="sr" for="message">Message Gideon</label><textarea id="message" maxlength="8000" rows="2" placeholder="Message Gideon…" required></textarea><button type="submit">Send</button></form>
+  </section>
+  <section id="tasks" hidden>
+    <p class="eyebrow">BACKGROUND WORK</p><h1>Activity</h1>
+    <p>Tasks and reminders stay on your laptop when you close this app. Return here to see results.</p>
+    <form id="task-form" class="card">
+      <label for="kind">New</label><select id="kind"><option value="task">Background task</option><option value="reminder">Reminder</option></select>
+      <label for="task-text">What should Gideon remember or work on?</label><textarea id="task-text" maxlength="8000" rows="3" required></textarea>
+      <div id="due-field" hidden><label for="due">Remind me at</label><input id="due" type="datetime-local"></div>
+      <button>Queue it</button>
+    </form><div id="tasks-feed" class="feed"></div>
+  </section>
+  <section id="settings" hidden>
+    <p class="eyebrow">MAKE IT YOURS</p><h1>Settings</h1>
+    <section class="card"><h2>Model providers</h2><p>Gideon tries your configured providers in order. Use free-model IDs and keys from accounts without billing enabled. Provider quotas and availability still apply.</p>
+      <div id="profiles"></div>
+      <form id="provider-form"><label for="provider">Provider</label><select id="provider"></select>
+        <label for="model">Model ID</label><input id="model" maxlength="180" autocomplete="off" required>
+        <label for="key">API key <span>(leave blank to keep an existing key)</span></label><input id="key" type="password" maxlength="2048" autocomplete="off" spellcheck="false">
+        <label for="priority">Priority (1 is first)</label><input id="priority" type="number" value="1" min="1" max="99" required>
+        <button>Save provider</button>
+      </form>
+    </section>
+    <form class="card" id="notes-form"><h2>Saved context</h2><p>Only write details you want included with prompts sent to your chosen models.</p>
+      <label for="notes">Notes for Gideon</label><textarea id="notes" maxlength="8000" rows="5"></textarea><button>Save context</button>
+    </form><button class="quiet" id="logout">Unpair this browser</button>
+  </section>
+</section>
+<div hidden id="toast" role="status"></div>
+</main></body></html>
